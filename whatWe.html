@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <title>Hello, world!</title>
+</head>
+<style>
+    .hero-section {
+        background-image: url("https://d26e3f10zvrezp.cloudfront.net/Gallery/65e90173-1595-4867-b9de-e0d64402e77c-1024x1024.webp");
+        /* مسار الصورة */
+        background-size: cover;
+        /* عشان تغطي كل المساحة */
+        background-position: center;
+        /* الصورة بالنص */
+        background-repeat: no-repeat;
+        /* ما تتكرر الصورة */
+        height: 700px;
+        /* طول البلوك */
+        width: 100%;
+        /* عرضه كامل */
+    }
+
+    .chart-bg {
+        background-image: url("/img/demo-minimal-portfolio-pattern.svg");
+        background-size: 300px 300px;
+        /* كبر المربعات */
+        background-repeat: repeat;
+        background-position: center;
+        height: 900px;
+    }
+
+    
+
+    navbar {
+        transition: background 0.4s, color 0.4s;
+    }
+
+    .navbar.initial {
+        background-color: rgb(12, 12, 12) !important;
+    }
+
+    .navbar.scrolled {
+        background-color: rgba(118, 116, 117, 0.8) !important;
+        /* أسود فاتح شفاف قليلاً */
+        transition: background 0.4s;
+    }
+
+
+    .navbar .nav-link {
+        color: rgb(229, 225, 225) !important;
+        position: relative;
+        transition: color 0.3s;
+    }
+
+    /* السهم تبع الـ dropdown */
+    .navbar .dropdown-toggle::after {
+        display: inline-block;
+        margin-left: 0.5rem;
+        vertical-align: middle;
+        border-top: 0.4em solid;
+        /* السهم نفسه */
+        border-right: 0.4em solid transparent;
+        border-left: 0.4em solid transparent;
+        content: "";
+    }
+
+
+
+    .navbar .nav-link:hover {
+        color: rgb(255, 149, 43) !important;
+    }
+
+
+    .col-md-6[style*="overflow-y: scroll"]::-webkit-scrollbar {
+        display: none;
+    }
+
+    .col-md-6[style*="overflow-y: scroll"] {
+        -ms-overflow-style: none;
+        /* IE */
+        scrollbar-width: none;
+        /* Firefox */
+    }
+
+    @media (max-width: 767px) {
+        h1 {
+            font-size: 200% !important;
+            /* كان 500% */
+            text-align: center !important;
+        }
+
+        p,
+        li {
+            font-size: 14px !important;
+            line-height: 1.5;
+            text-align: center !important;
+        }
+
+        /* الأعمدة تصير فوق بعض */
+        .row>.col-6 {
+            width: 100% !important;
+            border-right: none !important;
+            /* يشيل الخط العمودي */
+            padding: 10px !important;
+        }
+
+        /* الرقم (01, 02, ...) يظل واضح */
+        .row h1[style*="position: absolute"] {
+            position: static !important;
+            transform: none !important;
+            margin-top: 10px;
+        }
+    }
+    .carousel-img {
+  height: 900px;
+  object-fit: cover;
+}
+
+/* على الموبايل: خلي الصور تصغر تلقائي */
+@media (max-width: 767px) {
+  .carousel-img {
+    height: auto;
+    max-height: 350px; /* ممكن تعدلي الرقم حسب ما بتحبي */
+  }
+}
+@media (max-width: 767px) {
+  #carouselExampleControls {
+    display: none !important;
+  }
+}
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* تطبيق الانيميشن على كل عنصر */
+.animated-list li {
+  opacity: 0; /* البداية مخفي */
+  animation: slideUpFade 0.6s forwards;
+}
+
+/* تأخير لكل عنصر ليظهر بشكل متتابع */
+.animated-list li:nth-child(1) { animation-delay: 0.1s; }
+.animated-list li:nth-child(2) { animation-delay: 0.2s; }
+.animated-list li:nth-child(3) { animation-delay: 0.3s; }
+.animated-list li:nth-child(4) { animation-delay: 0.4s; }
+.animated-list li:nth-child(5) { animation-delay: 0.5s; }
+.animated-list li:nth-child(6) { animation-delay: 0.6s; }
+.animated-list li:nth-child(7) { animation-delay: 0.7s; }
+</style>
+
+<body>
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <!-- اللوجو -->
+            <a class="navbar-brand d-flex align-items-center fw-bold  ms-5" href="index.html">
+                <img src="/img/kindpng_387470.png" alt="logo" style="width: 50px; height:50px;">
+                <span style="font-size: 1.7rem; margin-left: 0.5rem; color: rgb(255, 149, 43)">Animals</span>
+            </a>
+
+            <!-- زر التبديل (الهامبرغر) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- اللينكات -->
+            <div class="collapse navbar-collapse justify-content-end  me-5" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link me-4" href="/index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link me-4" href="/production.html">Production</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link me-4" href="/about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link me-4" href="/activite.html">Activities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link me-4" href="/sustainability.html">Sustainability</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link me-4" href="/whatWe.html">what We Do</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link me-4" href="/contact.html">Contact</a>
+                    </li>
+
+                    <!-- Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg"
+                                alt="USA Flag" style="width:20px; height:12px;">
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink"
+                            style="background-color: #000; width:200px;">
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center text-white" href="#">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Flag_of_Jordan.svg"
+                                        alt="Jordan Flag" style="width:30px; height:15px; margin-right:10px;">
+                                    Arabic
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="chart-bg">
+        <div class="container-fluid">
+            <div class="row w-100 m-0">
+                <div class="col-md-6 "
+                    style="max-height: 900px; overflow-y: scroll; scrollbar-width: none; -ms-overflow-style: none; padding-right: 15px;">
+                    <div class="col-12 mb-4 py-5"></div>
+                    <div class="col-md-6 mt-5  ">
+                        <h1 style="text-align: center; color: rgb(250, 193, 78); font-size: 500%; ">Animals
+                        </h1>
+                        <h1 class="ms-5" style="text-align: center;color: rgb(250, 193, 78); font-size: 500%;">dynamic
+                        </h1>
+
+
+                    </div>
+
+                    <div class="col-12  mt-5">
+                        <p style="text-align:center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+                            Sheep are domesticated herbivorous<br> mammals that are raised
+                            worldwide for their wool, meat, and milk</p>
+                    </div>
+                    <div class="row">
+                        <div class="row mt-5 w-100 m-0" style="border-bottom: 2px solid #858585; ">
+                            <div class="col-6 d-flex align-items-center">
+                                <h1
+                                    style="font-size: 500%; color: #f5c74a;  font-family: 'Times New Roman', Times, serif;">
+                                    cat</h1>
+                            </div>
+                            <div class="col-6     position-relative d-flex justify-content-center align-items-center">
+                                <h1
+                                    style="position: absolute; top: 100%; left: 50%; transform: translate(-50%, -50%);  color:#858585; ;">
+                                    01
+                                </h1>
+
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="row mt-5 w-100 m-0">
+                            <div style="color: #858585; border-right: 2px solid #858585; padding-right: 20px;  font-family: 'Times New Roman', Times, serif;"
+                                class="col-6 d-flex justify-content-center">
+                                Their wool is a valuable resource, used for making<br> clothing, blankets, and other
+                                textiles.
+                                Sheep are grazers, feeding primarily on grass, herbs<br>, and other vegetation, and they
+                                play an
+                                important role in agriculture by maintaining pastures <br>and controlling plant growth.
+                                Although
+                                they are generally gentle and calm, sheep strong flocking instinct and feel safer
+                                when surrounded by other sheep. Their
+                            </div>
+                            <div class="col-6 d-flex justify-content-center animated-list">
+
+                                <ul class="list-unstyled fs-5"
+                                    style="color: #858585; font-family: 'Times New Roman', Times, serif;" >
+                                    <li class="mb-2 border-bottom pb-2">wool
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">flocking</li>
+                                    <li class="mb-2 border-bottom pb-2">Turkey Flavo</li>
+                                    <li class="mb-2 border-bottom pb-2">sheep</li>
+                                    <li class="mb-2 border-bottom pb-2">controlling
+
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">growth
+
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">vegetation
+
+                                    </li>
+                                </ul>
+
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="row mt-5 w-100 m-0" style="border-bottom: 2px solid #858585; ">
+                            <div class="col-6 d-flex align-items-center">
+                                <h1
+                                    style="font-size: 500%; color: #f5c74a;  font-family: 'Times New Roman', Times, serif;">
+                                    Dog</h1>
+                            </div>
+                            <div class="col-6     position-relative d-flex justify-content-center align-items-center">
+                                <h1
+                                    style="position: absolute; top: 100%; left: 50%; transform: translate(-50%, -50%);  color:#858585; ;">
+                                    02
+                                </h1>
+
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="row mt-5 w-100 m-0">
+                            <div style="color: #858585; border-right: 2px solid #858585; padding-right: 20px;  font-family: 'Times New Roman', Times, serif;"
+                                class="col-6 d-flex justify-content-center">
+                                Their wool is a valuable resource, used for making<br> clothing, blankets, and other
+                                textiles.
+                                Sheep are grazers, feeding primarily on grass, herbs<br>, and other vegetation, and they
+                                play an
+                                important role in agriculture by maintaining pastures <br>and controlling plant growth.
+                                Although
+                                they are generally gentle and calm, sheep strong flocking instinct and feel safer
+                                when surrounded by other sheep. Their
+                            </div>
+                            <div class="col-6 d-flex justify-content-center ">
+
+                                <ul class="list-unstyled fs-5 "
+                                    style="color: #858585; font-family: 'Times New Roman', Times, serif;">
+                                    <li class="mb-2 border-bottom pb-2">wool
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">flocking</li>
+                                    <li class="mb-2 border-bottom pb-2">Turkey Flavo</li>
+                                    <li class="mb-2 border-bottom pb-2">sheep</li>
+                                    <li class="mb-2 border-bottom pb-2">controlling
+
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">growth
+
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">vegetation
+
+                                    </li>
+                                </ul>
+
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="row mt-5 w-100 m-0" style="border-bottom: 2px solid #858585; ">
+                            <div class="col-6 d-flex align-items-center">
+                                <h1
+                                    style="font-size: 500%; color: #f5c74a;  font-family: 'Times New Roman', Times, serif;">
+                                    Lion</h1>
+                            </div>
+                            <div class="col-6     position-relative d-flex justify-content-center align-items-center">
+                                <h1
+                                    style="position: absolute; top: 100%; left: 50%; transform: translate(-50%, -50%);  color:#858585; ;">
+                                    03
+                                </h1>
+
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="row mt-5 w-100 m-0">
+                            <div style="color: #858585; border-right: 2px solid #858585; padding-right: 20px;  font-family: 'Times New Roman', Times, serif;"
+                                class="col-6 d-flex justify-content-center">
+                                Their wool is a valuable resource, used for making<br> clothing, blankets, and other
+                                textiles.
+                                Sheep are grazers, feeding primarily on grass, herbs<br>, and other vegetation, and they
+                                play an
+                                important role in agriculture by maintaining pastures <br>and controlling plant growth.
+                                Although
+                                they are generally gentle and calm, sheep strong flocking instinct and feel safer
+                                when surrounded by other sheep. Their
+                            </div>
+                            <div class="col-6 d-flex justify-content-center">
+
+                                <ul class="list-unstyled fs-5"
+                                    style="color: #858585; font-family: 'Times New Roman', Times, serif;">
+                                    <li class="mb-2 border-bottom pb-2">wool
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">flocking</li>
+                                    <li class="mb-2 border-bottom pb-2">Turkey Flavo</li>
+                                    <li class="mb-2 border-bottom pb-2">sheep</li>
+                                    <li class="mb-2 border-bottom pb-2">controlling
+
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">growth
+
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">vegetation
+
+                                    </li>
+                                </ul>
+
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="row mt-5 w-100 m-0" style="border-bottom: 2px solid #858585; ">
+                            <div class="col-6 d-flex align-items-center">
+                                <h1
+                                    style="font-size: 500%; color: #f5c74a;  font-family: 'Times New Roman', Times, serif;">
+                                    Monkey</h1>
+                            </div>
+                            <div class="col-6     position-relative d-flex justify-content-center align-items-center">
+                                <h1
+                                    style="position: absolute; top: 100%; left: 50%; transform: translate(-50%, -50%);  color:#858585; ;">
+                                    04
+                                </h1>
+
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="row mt-5 w-100 m-0">
+                            <div style="color: #858585; border-right: 2px solid #858585; padding-right: 20px;  font-family: 'Times New Roman', Times, serif;"
+                                class="col-6 d-flex justify-content-center">
+                                Their wool is a valuable resource, used for making<br> clothing, blankets, and other
+                                textiles.
+                                Sheep are grazers, feeding primarily on grass, herbs<br>, and other vegetation, and they
+                                play an
+                                important role in agriculture by maintaining pastures <br>and controlling plant growth.
+                                Although
+                                they are generally gentle and calm, sheep strong flocking instinct and feel safer
+                                when surrounded by other sheep. Their
+                            </div>
+                            <div class="col-6 d-flex justify-content-center">
+
+                                <ul class="list-unstyled fs-5"
+                                    style="color: #858585; font-family: 'Times New Roman', Times, serif;">
+                                    <li class="mb-2 border-bottom pb-2">wool
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">flocking</li>
+                                    <li class="mb-2 border-bottom pb-2">Turkey Flavo</li>
+                                    <li class="mb-2 border-bottom pb-2">sheep</li>
+                                    <li class="mb-2 border-bottom pb-2">controlling
+
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">growth
+
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">vegetation
+
+                                    </li>
+                                </ul>
+
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="row">
+                        <div class="row mt-5 w-100 m-0" style="border-bottom: 2px solid #858585; ">
+                            <div class="col-6 d-flex align-items-center">
+                                <h1
+                                    style="font-size: 500%; color: #f5c74a;  font-family: 'Times New Roman', Times, serif;">
+                                    Sheep</h1>
+                            </div>
+                            <div class="col-6     position-relative d-flex justify-content-center align-items-center">
+                                <h1
+                                    style="position: absolute; top: 100%; left: 50%; transform: translate(-50%, -50%);  color:#858585; ;">
+                                    05
+                                </h1>
+
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="row mt-5 w-100 m-0">
+                            <div style="color: #858585; border-right: 2px solid #858585; padding-right: 20px;  font-family: 'Times New Roman', Times, serif;"
+                                class="col-6 d-flex justify-content-center">
+                                Their wool is a valuable resource, used for making<br> clothing, blankets, and other
+                                textiles.
+                                Sheep are grazers, feeding primarily on grass, herbs<br>, and other vegetation, and they
+                                play an
+                                important role in agriculture by maintaining pastures <br>and controlling plant growth.
+                                Although
+                                they are generally gentle and calm, sheep strong flocking instinct and feel safer
+                                when surrounded by other sheep. Their
+                            </div>
+                            <div class="col-6 d-flex justify-content-center">
+
+                                <ul class="list-unstyled fs-5"
+                                    style="color: #858585; font-family: 'Times New Roman', Times, serif;">
+                                    <li class="mb-2 border-bottom pb-2">wool
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">flocking</li>
+                                    <li class="mb-2 border-bottom pb-2">Turkey Flavo</li>
+                                    <li class="mb-2 border-bottom pb-2">sheep</li>
+                                    <li class="mb-2 border-bottom pb-2">controlling
+
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">growth
+
+                                    </li>
+                                    <li class="mb-2 border-bottom pb-2">vegetation
+
+                                    </li>
+                                </ul>
+
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- القسم مع الكاروسيل -->
+                <div class="col-md-6 p-0">
+                    <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="/img/kkk.png" class="d-block w-100 carousel-img" alt="...">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="/img/6.avif" class="d-block w-100 carousel-img" alt="...">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="/img/mm.png" class="d-block w-100 carousel-img" alt="...">
+                            </div>
+                        </div>
+
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <footer class="bg-dark hero-section text-white pt-5 pb-4"
+        style="min-height: 400px; display: flex; align-items: flex-end;  font-weight: 900px;">
+
+        <div class="container-fluid w-100">
+            <div class="row text-center text-md-left">
+                <!-- Column 1 -->
+                <div class="col-md-3 mb-4">
+                    <i class="bi bi-chat-left-text" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-2">ABOUT MORGANTE</h6>
+                    <p>Raeh product <br> perfection</p>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="col-md-3 mb-4">
+                    <i class="bi bi-telephone-inbound" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-2">PHONE</h6>
+                    <p>+962 77 6 7777 20</p>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="col-md-3 mb-4">
+                    <i class="bi bi-envelope-open" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-2">EMAIL</h6>
+                    <p>info@morganitegroup.com</p>
+                </div>
+
+                <!-- Column 4 -->
+                <div class="col-md-3 mb-4">
+                    <i class="bi bi-geo-alt" style="font-size: 2.5rem;"></i>
+                    <h6 class="mt-2">LOCATION</h6>
+                    <p>Amman, Abu Alanda Industrial <br> Area, Abdul Razzaq Ar Rabih St.</p>
+                </div>
+            </div>
+
+            <hr class="border-light">
+
+            <!-- Bottom Section: Social & Partners -->
+            <div class="row text-center align-items-center mt-3">
+                <!-- Social Icons -->
+                <div class="col-md-4 mb-3 d-flex justify-content-center">
+                    <a href="#" class="text-white fs-5 me-4"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white fs-5 me-4"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-white fs-5 me-4"><i class="bi bi-whatsapp"></i></a>
+                    <a href="#" class="text-white fs-5"><i class="bi bi-instagram"></i></a>
+                </div>
+
+                <!-- Platform -->
+                <div class="col-md-4 mb-3">
+                    <img style="width: 40;" height="40" src="/img/kindpng_387470.png" alt="">
+                    <span style="font-size: 1rem; margin-left: 0.5rem;">Animals</span>
+                </div>
+
+                <!-- Powered By -->
+                <div class="col-md-4 mb-3 d-flex justify-content-center align-items-center">
+                    <img src="/img/kindpng_387470.png" alt="Logo1" style="width: 40;" height="40" class="me-2">
+                    <span class="me-2">Powered By</span>
+                    <img src="https://img.freepik.com/free-vector/cute-wild-animals-group_1308-138695.jpg?ga=GA1.1.697947675.1756374024&semt=ais_incoming&w=740&q=80"
+                        alt="Logo2" style="width: 40px; height:auto;">
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const navbar = document.querySelector('.navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+
+
+        AOS.init();
+
+
+
+
+        window.addEventListener("scroll", function () {
+            let scrollY = window.scrollY;
+            let text = document.querySelector(".parallax-text");
+
+            // حركة لأعلى وأسفل
+            text.style.transform = `translateY(${scrollY * 0.2}px) scale(1)`;
+        });
+        document.querySelectorAll('.flip-card').forEach(card => {
+            const inner = card.querySelector('.flip-card-inner');
+
+            // عند لمس الشاشة يبدأ الدوران
+            card.addEventListener('touchstart', () => {
+                inner.classList.add('flipped');
+            });
+
+            // عند رفع الإصبع يرجع للوضع الطبيعي
+            card.addEventListener('touchend', () => {
+                inner.classList.remove('flipped');
+            });
+
+            card.addEventListener('touchcancel', () => {
+                inner.classList.remove('flipped');
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
